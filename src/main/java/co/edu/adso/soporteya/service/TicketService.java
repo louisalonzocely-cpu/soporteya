@@ -69,9 +69,20 @@ public class TicketService {
     }
 
     // Unidad 2 · la página de un ticket con sus comentarios
-    public TicketDetalleDTO detalle(Long id) {
+    public TicketDetalleDTO detalle(Long id, String email) {
         Ticket ticket = buscar(id);
-        List<ComentarioDTO> comentarios = ticket.getComentarios().stream().map(ComentarioDTO::from).toList();
+        Usuario usuario = usuario(email);
+        boolean esSolicitante = ticket.getSolicitante().getEmail().equalsIgnoreCase(email);
+        boolean esTecnico = ticket.getTecnico() != null
+                && ticket.getTecnico().getEmail().equalsIgnoreCase(email);
+        boolean esPersonal = usuario.getRol() != Rol.SOLICITANTE;
+        if (!esSolicitante && !esTecnico && !esPersonal) {
+            throw new NegocioException("No tiene permiso para ver este ticket");
+        }
+        List<ComentarioDTO> comentarios = ticket.getComentarios().stream()
+                .filter(c -> esPersonal || !c.isInterno())
+                .map(ComentarioDTO::from)
+                .toList();
         return TicketDetalleDTO.from(ticket, comentarios);
     }
 

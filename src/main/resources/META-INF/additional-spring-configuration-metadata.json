@@ -1,5 +1,17 @@
-{"properties": [{
-  "name": "soporteya.dominio-correo",
-  "type": "java.lang.String",
-  "description": "A description for 'soporteya.dominio-correo'"
-}]}
+{"properties": [
+  {
+    "name": "soporteya.dominio-correo",
+    "type": "java.lang.String",
+    "description": "A description for 'soporteya.dominio-correo'"
+  },
+  {
+    "name": "soporteya.jwt.secreto",
+    "type": "java.lang.String",
+    "description": "A description for 'soporteya.jwt.secreto'"
+  },
+  {
+    "name": "soporteya.cors.origenes",
+    "type": "java.lang.String",
+    "description": "A description for 'soporteya.cors.origenes'"
+  }
+]}

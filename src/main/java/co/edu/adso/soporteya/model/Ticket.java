@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import co.edu.adso.soporteya.controller.Comentario;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -106,12 +105,7 @@ public class Ticket {
         } else if (nuevo == EstadoTicket.EN_CURSO) {
             fechaResolucion = null;     // si se reabre, se borra la resolución anterior
         }
-        Comentario comentario = new Comentario();
-        comentario.setTexto(texto);
-        comentario.setFecha(LocalDateTime.now());
-        comentario.setAutor(autor);
-        comentario.setInterno(false);
-        agregarComentario(comentario);
+        agregarComentario(new Comentario(texto, autor, false));
     }
 
     // Sincroniza los dos lados de la relación

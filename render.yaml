@@ -1,0 +1,50 @@
+# Blueprint de Render: crea la base de datos PostgreSQL y el servicio web.
+# Conéctalo desde el Dashboard: New -> Blueprint -> elige este repositorio.
+# Ajusta "region" (oregon | ohio | virginia | frankfurt | singapore) para que
+# coincida con la región del servicio web; deben estar en la misma región.
+databases:
+  - name: soporteya-db
+    databaseName: soporteya
+    user: adso
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: soporteya
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: soporteya-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: soporteya-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: soporteya-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: soporteya-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: soporteya-db
+          property: password
+      # Secretos: Render los pedirá en el Dashboard al crear el Blueprint
+      - key: JWT_SECRETO
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

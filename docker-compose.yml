@@ -22,7 +22,9 @@ services:
         condition: service_healthy          # espera a que PostgreSQL acepte conexiones
     environment:
       SPRING_PROFILES_ACTIVE: prod
-      DB_URL: jdbc:postgresql://db:5432/soporteya   # «db» es el nombre del servicio, no localhost
+      DB_HOST: db                          # «db» es el nombre del servicio, no localhost
+      DB_PORT: 5432
+      DB_NAME: soporteya
       DB_USER: adso
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRETO: ${JWT_SECRETO}

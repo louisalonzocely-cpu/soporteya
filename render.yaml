@@ -41,6 +41,8 @@ services:
         fromDatabase:
           name: soporteya-db
           property: password
+      - key: DB_SSLMODE
+        value: require
       # Secretos: Render los pedirá en el Dashboard al crear el Blueprint
       - key: JWT_SECRETO
         sync: false
